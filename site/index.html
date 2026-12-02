@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Pad Sampler: a free 16-pad sampler plugin</title>
+  <meta name="description" content="A free, open-source 16-pad sampler instrument: four banks of pads, per-pad tune, filter, envelope and trim, choke groups, 16 levels, slicing and multi-out, in VST3 and CLAP formats for Windows, macOS and Linux, and as an Audio Unit on macOS.">
+  <meta property="og:title" content="Open Pad Sampler">
+  <meta property="og:description" content="A free, open-source 16-pad sampler instrument: four banks of pads, per-pad tune, filter, envelope and trim, choke groups, 16 levels, slicing and multi-out, in VST3 and CLAP formats for Windows, macOS and Linux, and as an Audio Unit on macOS.">
+  <meta property="og:image" content="screenshots/plugin.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap top">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Open Pad Sampler</a>
+    <nav>
+      <a class="hub" href="https://hamelatoire-plugins.github.io/">&larr; All plugins</a>
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a href="https://github.com/hamelatoire-plugins/open-pad-sampler">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <h1>Open Pad Sampler</h1>
+        <p class="lede">A free 16-pad sampler instrument for your DAW. Load drum hits or
+          chop a loop, play them from your keyboard or a pad controller, and shape each pad with
+          its own tuning, filter, envelope and trim. Four banks, 64 pads, choke groups, 16 levels
+          and eight extra stereo outputs.</p>
+        <ul class="tags">
+          <li>VST3</li>
+          <li>CLAP</li>
+          <li>Audio Unit</li>
+          <li>Windows</li>
+          <li>macOS</li>
+          <li>Linux</li>
+          <li>Free and open source (GPL)</li>
+        </ul>
+        <div class="actions">
+          <a class="button primary" href="#download">Download</a>
+          <a class="button" href="https://github.com/hamelatoire-plugins/open-pad-sampler">Source on GitHub</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <img src="screenshots/plugin.png" width="1732" height="1091"
+             alt="Open Pad Sampler: a four-by-four grid of pads with the kick, snare, hi-hats, clap and tom loaded, and the selected pad's waveform with its start and end markers above its tune, level, pan, filter, envelope, choke and output controls">
+        <figcaption>A drum kit on the first bank, with the kick selected</figcaption>
+      </figure>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>What it does</h2>
+        <p class="sub">A sampler that stays out of your way.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>16 pads, four banks</h3>
+            <p>Pads A to D give 64 pads laid out in a four-by-four grid. Each answers a MIDI note, from C1 up by default, or a click to audition.</p>
+          </div>
+          <div class="card">
+            <h3>Samples in the project</h3>
+            <p>Load WAV, AIFF or FLAC files. They&rsquo;re saved inside the project, so it opens with its sounds on any machine.</p>
+          </div>
+          <div class="card">
+            <h3>Shape every pad</h3>
+            <p>Tune in semitones and cents, level, pan, a low-pass or high-pass filter, an ADSR amp envelope, reverse, and start and end trim on a waveform.</p>
+          </div>
+          <div class="card">
+            <h3>One shot or gate</h3>
+            <p>Play the whole sample whatever the note&rsquo;s length, or only while the note is held, with a release.</p>
+          </div>
+          <div class="card">
+            <h3>Choke groups</h3>
+            <p>A closed hi-hat cuts the open one. Choked and stolen voices fade over a few milliseconds, with no clicks.</p>
+          </div>
+          <div class="card">
+            <h3>Velocity and 16 levels</h3>
+            <p>Set how much velocity matters per pad, or play everything at full level. Or spread one pad over 16 pads by velocity or by pitch.</p>
+          </div>
+          <div class="card">
+            <h3>Chop a loop</h3>
+            <p>Slice a loop across the pads on an even grid or at its transients, then fine-tune each slice.</p>
+          </div>
+          <div class="card">
+            <h3>Presets</h3>
+            <p>Ten factory sounds, such as tight and open hats, soft pads and lo-fi chops, and your own, saved as files you can share.</p>
+          </div>
+          <div class="card">
+            <h3>Multi-out and kits</h3>
+            <p>Send each pad to its own stereo output. Save and open kits as a folder holding a JSON file and the samples.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="formats">
+      <div class="wrap">
+        <h2>Formats</h2>
+        <p class="sub">All three formats run the same sampler.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>VST3</h3>
+            <p>For most DAWs: Cubase, Studio One, Reaper, FL Studio, Bitwig and more.</p>
+          </div>
+          <div class="card">
+            <h3>CLAP</h3>
+            <p>For DAWs with CLAP support, such as Bitwig, Reaper and Studio One.</p>
+          </div>
+          <div class="card">
+            <h3>Audio Unit</h3>
+            <p>For Logic Pro and GarageBand on macOS, which only load Audio Units. It shows up as a software instrument.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap">
+        <h2>Download</h2>
+        <p class="sub">Every download comes from the
+          <a href="https://github.com/hamelatoire-plugins/open-pad-sampler/releases/latest">latest release on GitHub</a>.</p>
+
+        <!--
+          Each link with data-asset points at releases/latest/download/<asset>, so it works with
+          no script. download.js checks the latest release: if there isn't one, the links fall
+          back to the releases page; if there is, links to files it doesn't have are hidden, and
+          links with data-asset-pattern (file names that carry the version) are filled in.
+          A link with data-fallback stays, pointing at the latest release page, when the file
+          isn't found.
+        -->
+        <div class="grid">
+          <div class="card platform">
+            <h3>Windows <small>64-bit</small></h3>
+            <ul class="files">
+              <li>
+                <a data-asset-pattern="-windows-setup\.exe$" data-fallback
+                   href="https://github.com/hamelatoire-plugins/open-pad-sampler/releases/latest">
+                  <strong>Installer</strong><span>Installs the VST3 and CLAP instruments</span></a>
+              </li>
+              <li>
+                <a data-asset="open-pad-sampler-plugins-windows.zip"
+                   href="https://github.com/hamelatoire-plugins/open-pad-sampler/releases/latest/download/open-pad-sampler-plugins-windows.zip">
+                  <strong>VST3 and CLAP</strong><span>open-pad-sampler-plugins-windows.zip</span></a>
+              </li>
+            </ul>
+          </div>
+          <div class="card platform">
+            <h3>macOS <small>Apple Silicon and Intel</small></h3>
+            <ul class="files">
+              <li>
+                <a data-asset="open-pad-sampler-plugins-macos-universal.zip"
+                   href="https://github.com/hamelatoire-plugins/open-pad-sampler/releases/latest/download/open-pad-sampler-plugins-macos-universal.zip">
+                  <strong>VST3, CLAP and Audio Unit</strong><span>open-pad-sampler-plugins-macos-universal.zip</span></a>
+              </li>
+            </ul>
+          </div>
+          <div class="card platform">
+            <h3>Linux <small>x86-64</small></h3>
+            <ul class="files">
+              <li>
+                <a data-asset="open-pad-sampler-plugins-linux.zip"
+                   href="https://github.com/hamelatoire-plugins/open-pad-sampler/releases/latest/download/open-pad-sampler-plugins-linux.zip">
+                  <strong>VST3 and CLAP</strong><span>open-pad-sampler-plugins-linux.zip</span></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="release-note" id="release-note">Can't find your file? See
+          <a href="https://github.com/hamelatoire-plugins/open-pad-sampler/releases">all releases</a>.</p>
+
+        <div class="install">
+          <h3>Installing the plugins</h3>
+          <p>On Windows, the installer puts the plugins in the right folders for you. Otherwise,
+            unzip and copy the <code>.vst3</code> and <code>.clap</code> bundles into your plugin
+            folders, then rescan plugins in your DAW. On macOS, the Audio Unit
+            (<code>.component</code>) goes in <code>~/Library/Audio/Plug-Ins/Components</code>.</p>
+          <table>
+            <thead>
+              <tr><th>System</th><th>VST3</th><th>CLAP</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Windows</td><td><code>C:\Program Files\Common Files\VST3</code></td><td><code>C:\Program Files\Common Files\CLAP</code></td></tr>
+              <tr><td>macOS</td><td><code>~/Library/Audio/Plug-Ins/VST3</code></td><td><code>~/Library/Audio/Plug-Ins/CLAP</code></td></tr>
+              <tr><td>Linux</td><td><code>~/.vst3</code></td><td><code>~/.clap</code></td></tr>
+            </tbody>
+          </table>
+          <p>The macOS builds aren't signed, so macOS blocks them at first. After copying them,
+            clear the quarantine flag with <code>xattr -dr com.apple.quarantine</code> on each
+            bundle.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Open Pad Sampler is free software under the
+      <a href="https://github.com/hamelatoire-plugins/open-pad-sampler/blob/main/COPYING">GPL-3.0-or-later</a>.
+      Source, issues and build instructions are on
+      <a href="https://github.com/hamelatoire-plugins/open-pad-sampler">GitHub</a>.
+      It's one of the free <a href="https://hamelatoire-plugins.github.io/">Hamelatoire audio plugins</a>.
+      VST is a trademark of Steinberg Media Technologies GmbH.
+    </div>
+  </footer>
+
+  <script src="download.js" defer></script>
+</body>
+</html>

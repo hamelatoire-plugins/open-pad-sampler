@@ -1,3 +1,148 @@
 # Open Pad Sampler
 
-A free 16-pad sampler instrument. Work in progress.
+A 16-pad sampler instrument in VST3 and CLAP formats (plus Audio Unit on macOS), written in Rust
+with [nice-plug](https://codeberg.org/RustAudio/nice-plug) and egui: four banks of pads, a sample
+on each, and per-pad tuning, filter, envelope, trim, choke groups, 16 levels, slicing and
+multi-out.
+
+<img src="docs/screenshots/plugin.png" alt="Open Pad Sampler: a four-by-four grid of pads with the kick, snare, hi-hats, clap and tom loaded, and the selected pad's waveform with its start and end markers above its tune, level, pan, filter, envelope, choke and output controls" width="760">
+
+- **16 pads in a 4×4 grid, banks A to D** for 64 pads. Pad 1 is at the bottom left and pad 16 at
+  the top right. Each pad plays a MIDI note (any channel), by default chromatic from C1 (note 36
+  with middle C as C3) up to D#6. Click a pad to play it, harder near the top. Gate pads play
+  while the mouse is down.
+- **Samples** in WAV, AIFF or FLAC, loaded from a file dialog (the Load button, a double-click on
+  an empty pad or the right-click menu). The ◀ and ▶ buttons step through the sample's folder.
+  Drag a pad onto another to copy its sample and settings. The plugin window can't take files
+  dropped from the desktop ([ADR 0014](docs/adr/0014-file-dialogs-instead-of-drag-and-drop.md)).
+- **Embedded in the project:** the original files are saved inside the host's project, so it
+  opens with its sounds on another machine ([ADR 0004](docs/adr/0004-samples-are-embedded-in-the-project.md)).
+- **Per pad:** tune (±36 semitones) and fine tune (±100 cents), level, pan, a low-pass or
+  high-pass filter with cutoff and resonance, an ADSR amp envelope, start and end **trim** on a
+  waveform (drag the markers), **reverse**, **one shot or gate** playback, a **choke group**
+  (1 to 16), an **output**, the MIDI note and how much **velocity** matters.
+- **Presets** for a pad's sound: ten factory ones (Tight Hat, Open Hat, Soft Pad, Bass Note,
+  Lo-fi Chop and more) and your own, saved as JSON files in
+  `Documents\Hamelatoire\Open Pad Sampler\Presets` with the Save, Delete and Folder buttons
+  ([ADR 0015](docs/adr/0015-factory-and-user-presets.md)). A preset never moves a pad's note,
+  trim or output.
+- **Full level** plays every note at full velocity.
+- **16 levels:** spread one pad over the 16 pads of a bank, by velocity or by tune
+  ([ADR 0008](docs/adr/0008-slicing-and-16-levels.md)).
+- **Chop to pads:** slice a loop across the pads on an even grid or at its transients.
+- **Polyphony** from 1 to 64 voices. The oldest voice is stolen when they run out, and stolen
+  and choked voices fade out over 4 ms so they don't click.
+- **Multi-out:** the main stereo output plus eight stereo aux outputs, chosen per pad. Hosts that
+  only give a stereo output hear everything on it
+  ([ADR 0009](docs/adr/0009-multi-out-and-the-stereo-fallback.md)).
+- **Kits:** save and open a kit as a folder holding `kit.json` and the samples
+  ([ADR 0007](docs/adr/0007-kit-folders.md)). Pad settings are saved with the project and the
+  kit rather than being host parameters; only Volume, Voices and Full level are
+  ([ADR 0003](docs/adr/0003-pad-settings-are-saved-with-the-kit.md)).
+
+## How it works
+
+A note picks the pads that have its MIDI note and turns each into a voice: it chokes the group,
+steals the oldest voice if the polyphony is used up, and starts reading the sample between its
+trim points (backwards if reversed) with Hermite interpolation at the tuned speed, through the
+filter and the amp envelope. The sample table the audio thread reads is a copy refreshed
+without locks, so loading never blocks playback. [`src/engine.rs`](src/engine.rs) and
+[`src/voice.rs`](src/voice.rs) hold the playing, [`src/kit.rs`](src/kit.rs) the state.
+Nothing is allocated on the audio thread.
+
+Decisions behind the design, and the alternatives that were turned down, are recorded in
+[`docs/adr/`](docs/adr). Check there before changing how something works. An ADR marked
+`proposed` isn't built on `main` yet.
+
+## Building
+
+```sh
+cargo xtask bundle pad_sampler --release
+```
+
+This writes `target/bundled/OpenPadSampler.vst3` and `OpenPadSampler.clap`. On Windows, copy them
+to `C:\Program Files\Common Files\VST3` and `C:\Program Files\Common Files\CLAP`, or use the
+installer below.
+
+Every push to `main` and every pull request is built for Windows, Linux and macOS (universal:
+Apple Silicon and Intel) by `.github/workflows/build.yml`. The bundles are attached to each run
+as artifacts. A pull request that only changes the website or documentation (`site/`, `docs/`,
+`.claude/`, `.github/workflows/pages.yml` or any `.md` file) skips the build steps, so its
+required checks pass at once.
+
+The macOS build also has `OpenPadSampler.component`, an Audio Unit instrument for Logic,
+GarageBand and other hosts that only load Audio Units. It's the CLAP wrapped with
+[clap-wrapper](https://github.com/free-audio/clap-wrapper), with the CLAP inside it, so it works
+on its own. To build it on a Mac, run `./au/build.sh` after
+`cargo xtask bundle-universal pad_sampler --release`. CI checks it with Apple's `auval`.
+
+The macOS builds aren't signed, so macOS blocks them at first. After copying them to
+`~/Library/Audio/Plug-Ins/VST3`, `~/Library/Audio/Plug-Ins/CLAP` and
+`~/Library/Audio/Plug-Ins/Components`, clear the quarantine flag with
+`xattr -dr com.apple.quarantine` on each bundle.
+
+There's also a standalone app (play it with the computer's MIDI input):
+
+```sh
+cargo run --release --bin pad-sampler-standalone
+```
+
+### Installing on Windows with the wizard
+
+Download `open-pad-sampler-<version>-windows-setup.exe` from the
+[latest release](https://github.com/hamelatoire-plugins/open-pad-sampler/releases/latest) and run
+it. It asks for administrator rights, then has a checkbox for each format: VST3 goes to
+`C:\Program Files\Common Files\VST3` and CLAP to `C:\Program Files\Common Files\CLAP`. Run it
+again to update. The installer isn't signed, so SmartScreen may warn about it. Choose
+"More info", then "Run anyway".
+
+To build the installer yourself, install [Inno Setup](https://jrsoftware.org/isinfo.php) 6,
+bundle the plugin, then run `installer/windows/build.ps1`:
+
+```powershell
+cargo xtask bundle pad_sampler --release
+./installer/windows/build.ps1
+```
+
+It writes the installer to `target/installer/`.
+
+## Tests
+
+```sh
+cargo test --lib
+```
+
+The tests check the pad defaults (a chromatic map from C1) and ranges, the voice allocation
+(polyphony, stealing the oldest with a fade, a free slot first), choke groups cutting the others
+without a click, the amp envelope's stages, trimmed and reversed playback landing on the exact
+frames, tuning by octaves, gate and one-shot behaviour with MIDI and clicks, the velocity law
+and full level, the 16 levels layers by velocity and tune, aux outputs and the fallback to the
+main output, that a project's state round-trips with the audio embedded (and an old or partial
+state keeps its defaults), kit folders, missing samples, WAV decoding, slicing by grid and by
+transients, that the factory presets are valid, distinct and keep a pad's note, trim and output,
+that user presets round-trip, skip bad files and survive renamed settings, and that rendering
+never allocates.
+
+## Releases
+
+To publish a [release](https://github.com/hamelatoire-plugins/open-pad-sampler/releases), add a
+label to the pull request before merging it:
+
+| Label           | Example         |
+| --------------- | --------------- |
+| `release:patch` | 0.1.4 → 0.1.5   |
+| `release:minor` | 0.1.4 → 0.2.0   |
+| `release:major` | 0.1.4 → 1.0.0   |
+
+A merge without one of these labels publishes nothing. The release has the VST3 and CLAP
+bundles for Windows, Linux and macOS attached, the Audio Unit in the macOS zip, and the Windows
+installer. To publish a specific version, push a tag such as `v0.2.0`. See
+[ADR 0011](docs/adr/0011-release-label-on-the-pull-request.md).
+
+After a release, run `/update-website` in Claude Code. The skill in
+`.claude/skills/update-website/` compares the site in `site/` with what the release contains,
+then opens a pull request for whatever is out of date.
+
+## Licence
+
+GPL-3.0-or-later; see `COPYING`.
