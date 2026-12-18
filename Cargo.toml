@@ -21,17 +21,17 @@ path = "src/main.rs"
 nice-plug = { git = "https://codeberg.org/RustAudio/nice-plug.git", rev = "93940e8d43c13c909510db089235f3045b02b6a4", features = ["assert_process_allocs", "standalone", "unsafe_standalone_dpi_fix"] }
 nice-plug-egui = { git = "https://codeberg.org/RustAudio/nice-plug.git", rev = "93940e8d43c13c909510db089235f3045b02b6a4" }
 # nice-plug-egui no longer re-exports egui; keep this on the version it uses.
-egui = { version = "0.37", default-features = false, features = ["monochrome_emoji_fonts"] }
+egui = { version = "0.38", default-features = false, features = ["monochrome_emoji_fonts"] }
 
 # Decodes WAV, AIFF and FLAC samples (MPL-2.0).
-symphonia = { version = "0.5", default-features = false, features = ["wav", "aiff", "flac", "pcm"] }
+symphonia = { version = "0.6", default-features = false, features = ["wav", "aiff", "flac", "pcm"] }
 # Embeds each sample's original file in the plugin's state (MIT/Apache-2.0).
-base64 = "0.22"
+base64 = "0.23"
 # The kit file and the saved state (MIT/Apache-2.0).
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # Finds the Documents folder for the user presets (MIT/Apache-2.0).
-dirs = "6"
+dirs = "7"
 # The file and folder dialogs (MIT). On Linux it uses the XDG desktop portal. Its Wayland feature
 # only parents dialogs to Wayland windows, and plugin windows are X11, so it's off: it would need
 # libwayland-dev to build.
